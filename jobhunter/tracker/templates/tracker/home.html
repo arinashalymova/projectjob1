@@ -1,0 +1,48 @@
+{% extends 'tracker/base.html' %}
+
+{% block title %}Главная - JobHunter{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">Добро пожаловать, {{ user.username }}!</h1>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-bg-primary">
+            <div class="card-body">
+                <h5 class="card-title">Всего заявок</h5>
+                <p class="card-text display-4">{{ total }}</p>
+            </div>
+        </div>
+    </div>
+    {% for stat in stats %}
+    <div class="col-md-3">
+        <div
+            class="card {% if stat.status == 'Offer' %}text-bg-success{% elif stat.status == 'Rejected' %}text-bg-danger{% elif stat.status == 'Interview' %}text-bg-warning{% else %}text-bg-secondary{% endif %}">
+            <div class="card-body">
+                <h5 class="card-title">{{ stat.status }}</h5>
+                <p class="card-text display-4">{{ stat.count }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Быстрые действия</h5>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'tracker:application_list' %}" class="btn btn-outline-primary">Мои заявки</a>
+                    <a href="{% url 'tracker:application_create' %}" class="btn btn-primary">Добавить заявку</a>
+                    <a href="{% url 'tracker:company_create' %}" class="btn btn-outline-secondary">Добавить компанию</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
